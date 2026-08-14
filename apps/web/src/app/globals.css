@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --background: 0 0% 3%; --foreground: 0 0% 98%; }
+  .dark { --background: 0 0% 3%; --foreground: 0 0% 98%; }
+  * { @apply border-gray-800; }
+  body { @apply bg-gray-950 text-white; }
+}
+
+@layer utilities {
+  .glass { @apply bg-gray-900/70 backdrop-blur-xl border border-white/10; }
+  .glass-strong { @apply bg-gray-950/90 backdrop-blur-2xl border border-white/10; }
+  .neon-border { @apply border-purple-500/40; }
+  .neon-text { @apply bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent; }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+.retro-font { font-family: 'Press Start 2P', monospace; }

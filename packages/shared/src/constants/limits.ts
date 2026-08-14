@@ -1,0 +1,18 @@
+export const LIMITS = {
+  username: { min: 3, max: 30, pattern: /^[a-zA-Z0-9_]+$/ },
+  displayName: { min: 1, max: 50 },
+  bio: { max: 280 },
+  groupName: { min: 1, max: 60 },
+  groupDescription: { max: 500 },
+  groupSlug: { min: 3, max: 40, pattern: /^[a-z0-9-]+$/ },
+  maxGroupMembers: { default: 50, max: 500 },
+  messageContent: { max: 4000 },
+  reactionType: { max: 50 },
+  gameScore: { max: 1_000_000 },
+  triviaQuestion: { max: 300 },
+  triviaAnswer: { max: 100 },
+  strokePoints: { max: 1000 },
+  canvasObjects: { max: 5000 },
+  trackTitle: { max: 200 },
+  artistName: { max: 150 },
+} as const;

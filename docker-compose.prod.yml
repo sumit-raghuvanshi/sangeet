@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes: [ pgdata:/var/lib/postgresql/data ]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"], interval: 10s, timeout: 5s, retries: 5 }
+    restart: unless-stopped
+    networks: [ vibesyrc ]
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes: [ redisdata:/data ]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 10s, timeout: 3s, retries: 5 }
+    restart: unless-stopped
+    networks: [ vibesyrc ]
+
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    image: vibesyrc/api:${IMAGE_TAG:-latest}
+    env_file: .env.prod
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      - REDIS_URL=redis://redis:6379
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
+    ports: [ "3001:3001" ]
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"], interval: 30s, timeout: 5s, start_period: 15s, retries: 3 }
+    restart: unless-stopped
+    networks: [ vibesyrc ]
+
+  worker-basketball:
+    build: { context: ., dockerfile: apps/api/Dockerfile.worker }
+    image: vibesyrc/worker:${IMAGE_TAG:-latest}
+    env_file: .env.prod
+    environment: { WORKER_NAME: basketballWorker }
+    depends_on: [redis, postgres]
+    restart: unless-stopped
+    networks: [ vibesyrc ]
+
+  worker-musicqueue:
+    build: { context: ., dockerfile: apps/api/Dockerfile.worker }
+    image: vibesyrc/worker:${IMAGE_TAG:-latest}
+    env_file: .env.prod
+    environment: { WORKER_NAME: musicQueueWorker }
+    depends_on: [redis, postgres]
+    restart: unless-stopped
+    networks: [ vibesyrc ]
+
+  worker-voiceleaderboard:
+    build: { context: ., dockerfile: apps/api/Dockerfile.worker }
+    image: vibesyrc/worker:${IMAGE_TAG:-latest}
+    env_file: .env.prod
+    environment: { WORKER_NAME: voiceLeaderboardWorker }
+    depends_on: [redis, postgres]
+    restart: unless-stopped
+    networks: [ vibesyrc ]
+
+volumes: { pgdata: {}, redisdata: {} }
+networks: { vibesyrc: { driver: bridge } }

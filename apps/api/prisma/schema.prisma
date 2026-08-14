@@ -1,0 +1,370 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  offline
+  online
+  listening
+  in_group
+  gaming
+}
+
+enum GroupType {
+  tone_matched
+  private
+  fanbase
+  roots_trails
+}
+
+enum GroupVisibility {
+  public
+  unlisted
+  private
+}
+
+enum MemberRole {
+  owner
+  admin
+  moderator
+  member
+  guest
+}
+
+enum MatchmakingStatus {
+  waiting
+  matched
+  expired
+  cancelled
+}
+
+enum GameType {
+  basketball_8bit
+  snake
+  trivia_multiplayer
+}
+
+enum GameSessionStatus {
+  waiting
+  active
+  paused
+  finished
+}
+
+enum MessageType {
+  text
+  reaction
+  soundboard
+  meme
+  system
+  drawing
+}
+
+enum NotificationType {
+  match_found
+  group_invite
+  game_invite
+  mention
+  reaction
+  friend_request
+}
+
+model User {
+  id                String   @id @default(uuid())
+  clerkId           String   @unique @map("clerk_id")
+  username          String   @unique
+  displayName       String?  @map("display_name")
+  bio               String?
+  avatarUrl         String?  @map("avatar_url")
+  bannerUrl         String?  @map("banner_url")
+  musicPreferences  String[] @default([]) @map("music_preferences")
+  currentMoodTags   String[] @default([]) @map("current_mood_tags")
+  preferences       Json     @default("{}")
+  status            UserStatus @default(offline)
+  currentTrackId    String?  @map("current_track_id")
+  currentGroupId    String?  @map("current_group_id")
+  lastSeen          DateTime @default(now()) @map("last_seen")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  groups            GroupMember[]
+  ownedGroups       Group[]         @relation("GroupCreator")
+  messages          Message[]
+  reactions         MessageReaction[]
+  gameSessions      GameSession[]   @relation("GameStarter")
+  gameParticipations GameParticipant[]
+  drawingSessions   DrawingSession[] @relation("DrawingCreator")
+  drawingStrokes    DrawingStroke[]
+  listeningHistory  ListeningHistory[]
+  notifications     Notification[]
+  voiceSubmissions  VoiceSubmission[]
+  matchmakingEntries MatchmakingQueue[] @relation("UserMatchmaking")
+  wonGames          GameSession[] @relation("WonGames")
+  leaderboards      Leaderboard[]
+
+  @@index([status])
+  @@map("users")
+}
+
+model Group {
+  id              String         @id @default(uuid())
+  type            GroupType
+  visibility      GroupVisibility @default(public)
+  name            String
+  slug            String?        @unique
+  description     String?
+  avatarUrl       String?        @map("avatar_url")
+  bannerUrl       String?        @map("banner_url")
+  toneCriteria    Json?          @map("tone_criteria")
+  referenceId     String?        @map("reference_id")
+  referenceType   String?        @map("reference_type")
+  maxMembers      Int            @default(50) @map("max_members")
+  isNsfw          Boolean        @default(false) @map("is_nsfw")
+  allowGuests     Boolean        @default(true) @map("allow_guests")
+  requireApproval Boolean        @default(false) @map("require_approval")
+  currentTrackId  String?        @map("current_track_id")
+  playbackState   Json?          @map("playback_state")
+  memberCount     Int            @default(0) @map("member_count")
+  isActive        Boolean        @default(true) @map("is_active")
+  createdById     String         @map("created_by_id")
+  createdBy       User           @relation("GroupCreator", fields: [createdById], references: [id])
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+
+  members         GroupMember[]
+  messages        Message[]
+  gameSessions    GameSession[]
+  drawingSessions DrawingSession[]
+  listeningHistory ListeningHistory[]
+  matchedQueues   MatchmakingQueue[] @relation("MatchedGroup")
+  leaderboards    Leaderboard[]
+
+  @@index([type])
+  @@index([visibility])
+  @@index([referenceType, referenceId])
+  @@map("groups")
+}
+
+model GroupMember {
+  id                 String      @id @default(uuid())
+  groupId            String      @map("group_id")
+  group              Group       @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  userId             String      @map("user_id")
+  user               User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role               MemberRole  @default(member)
+  joinedAt           DateTime    @default(now()) @map("joined_at")
+  lastReadAt         DateTime    @default(now()) @map("last_read_at")
+  isMuted            Boolean     @default(false) @map("is_muted")
+  notificationsEnabled Boolean   @default(true) @map("notifications_enabled")
+
+  @@unique([groupId, userId])
+  @@index([userId])
+  @@index([groupId])
+  @@map("group_members")
+}
+
+model MatchmakingQueue {
+  id                     String             @id @default(uuid())
+  userId                 String             @map("user_id")
+  user                   User               @relation("UserMatchmaking", fields: [userId], references: [id], onDelete: Cascade)
+  status                 MatchmakingStatus  @default(waiting)
+  preferredGenres        String[]           @map("preferred_genres")
+  toneSignature          Json               @map("tone_signature")
+  matchScoreThreshold    Float              @default(0.75) @map("match_score_threshold")
+  matchedGroupId         String?            @map("matched_group_id")
+  matchedGroup           Group?             @relation("MatchedGroup", fields: [matchedGroupId], references: [id])
+  expiresAt              DateTime           @map("expires_at")
+  createdAt              DateTime           @default(now()) @map("created_at")
+
+  @@index([status])
+  @@map("matchmaking_queue")
+}
+
+model Message {
+  id          String      @id @default(uuid())
+  groupId     String      @map("group_id")
+  group       Group       @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  userId      String?     @map("user_id")
+  user        User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  content     String
+  type        MessageType @default(text)
+  metadata    Json        @default("{}")
+  replyToId   String?     @map("reply_to_id")
+  replyTo     Message?    @relation("MessageReplies", fields: [replyToId], references: [id])
+  replies     Message[]   @relation("MessageReplies")
+  isDeleted   Boolean     @default(false) @map("is_deleted")
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+
+  reactions   MessageReaction[]
+
+  @@index([groupId, createdAt(sort: Desc)])
+  @@index([userId])
+  @@map("messages")
+}
+
+model MessageReaction {
+  id            String   @id @default(uuid())
+  messageId     String   @map("message_id")
+  message       Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  userId        String   @map("user_id")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reactionType  String   @map("reaction_type")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@unique([messageId, userId, reactionType])
+  @@map("message_reactions")
+}
+
+model GameSession {
+  id          String               @id @default(uuid())
+  groupId     String               @map("group_id")
+  group       Group                @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  gameType    GameType
+  status      GameSessionStatus    @default(waiting)
+  state       Json                 @default("{}")
+  startedById String?              @map("started_by_id")
+  startedBy   User?                @relation("GameStarter", fields: [startedById], references: [id])
+  startedAt   DateTime?            @map("started_at")
+  endedAt     DateTime?            @map("ended_at")
+  winnerId    String?              @map("winner_id")
+  winner      User?                @relation("WonGames", fields: [winnerId], references: [id])
+  createdAt   DateTime             @default(now()) @map("created_at")
+
+  participants GameParticipant[]
+
+  @@index([groupId, status])
+  @@map("game_sessions")
+}
+
+model GameParticipant {
+  id        String   @id @default(uuid())
+  sessionId String   @map("session_id")
+  session   GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  score     Int      @default(0)
+  position  Int?
+  joinedAt  DateTime @default(now()) @map("joined_at")
+
+  @@unique([sessionId, userId])
+  @@map("game_participants")
+}
+
+model Leaderboard {
+  id         String   @id @default(uuid())
+  groupId    String   @map("group_id")
+  group      Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  gameType   GameType
+  userId     String   @map("user_id")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  highScore  Int      @default(0) @map("high_score")
+  totalWins  Int      @default(0) @map("total_wins")
+  totalGames Int      @default(0) @map("total_games")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@unique([groupId, gameType, userId])
+  @@map("leaderboards")
+}
+
+model DrawingSession {
+  id          String   @id @default(uuid())
+  groupId     String   @map("group_id")
+  group       Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  canvasState Json     @default("{}") @map("canvas_state")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdById String   @map("created_by_id")
+  createdBy   User     @relation("DrawingCreator", fields: [createdById], references: [id])
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  strokes     DrawingStroke[]
+
+  @@index([groupId, isActive])
+  @@map("drawing_sessions")
+}
+
+model DrawingStroke {
+  id          String   @id @default(uuid())
+  sessionId   String   @map("session_id")
+  session     DrawingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId      String?  @map("user_id")
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  strokeData  Json     @map("stroke_data")
+  sequenceNum Int      @map("sequence_num")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([sessionId, sequenceNum])
+  @@map("drawing_strokes")
+}
+
+model Track {
+  id              String   @id
+  title           String
+  artistName      String   @map("artist_name")
+  artistId        String?  @map("artist_id")
+  albumName       String?  @map("album_name")
+  albumArtUrl     String?  @map("album_art_url")
+  durationMs      Int      @map("duration_ms")
+  genre           String[]
+  audioFeatures   Json     @map("audio_features")
+  source          String   @default("spotify")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  listeningHistory ListeningHistory[]
+
+  @@map("tracks")
+}
+
+model ListeningHistory {
+  id                 String   @id @default(uuid())
+  userId             String   @map("user_id")
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trackId            String   @map("track_id")
+  track              Track    @relation(fields: [trackId], references: [id])
+  groupId            String?  @map("group_id")
+  group              Group?   @relation(fields: [groupId], references: [id])
+  playedAt           DateTime @default(now()) @map("played_at")
+  durationListenedMs Int?     @map("duration_listened_ms")
+  source             String?
+
+  @@index([userId, playedAt(sort: Desc)])
+  @@index([groupId, playedAt(sort: Desc)])
+  @@map("listening_history")
+}
+
+model VoiceSubmission {
+  id           String   @id @default(uuid())
+  userId       String   @map("user_id")
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  audioUrl     String   @map("audio_url")
+  durationMs   Int      @map("duration_ms")
+  title        String
+  genre        String?
+  upvotesCount Int      @default(0) @map("upvotes_count")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("voice_submissions")
+}
+
+model Notification {
+  id        String            @id @default(uuid())
+  userId    String            @map("user_id")
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      NotificationType
+  title     String
+  body      String?
+  data      Json              @default("{}")
+  isRead    Boolean           @default(false) @map("is_read")
+  createdAt DateTime          @default(now()) @map("created_at")
+
+  @@index([userId, isRead, createdAt(sort: Desc)])
+  @@map("notifications")
+}

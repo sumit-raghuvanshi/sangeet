@@ -1,0 +1,11 @@
+# GitHub Linguist language overrides
+*.css linguist-language=CSS
+*.json linguist-language=JSON
+*.yml linguist-language=YAML
+*.yaml linguist-language=YAML
+*.md linguist-language=Markdown
+Dockerfile* linguist-language=Dockerfile
+*.prisma linguist-language=Prisma
+*.sh linguist-language=Shell
+*.ps1 linguist-language=PowerShell
+*.cmd linguist-language=Batchfile

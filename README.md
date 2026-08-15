@@ -152,12 +152,6 @@ docker compose -f docker-compose.prod.yml build
 docker compose -f docker-compose.prod.yml up -d
 ```
 
-## 📸 Screenshots
-
-| Home | Gateway | Arcade | Voice |
-|------|---------|--------|-------|
-| ![Home](docs/home.png) | ![Gateway](docs/gateway.png) | ![Arcade](docs/arcade.png) | ![Voice](docs/voice.png) |
-
 ## 🛣 Roadmap
 
 - [ ] Mobile-responsive layouts

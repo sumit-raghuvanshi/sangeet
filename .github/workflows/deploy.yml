@@ -22,7 +22,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
@@ -40,7 +39,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
 
@@ -59,7 +57,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter api prisma migrate deploy --schema=apps/api/prisma/schema.prisma
 

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trpc } from '@/utils/trpc';
 import { useSocket } from '@/context/SocketContext';
-import type { QueueUpdatePayload, QueuedTrack } from '@vibesyrc/shared';
+import type { QueueUpdatePayload, QueuedTrack } from '@sangeet/shared';
 
 export function useQueue(roomId: string) {
   const socket = useSocket();

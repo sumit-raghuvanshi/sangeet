@@ -1,7 +1,7 @@
 import { pubClient, subClient } from '../websockets/server.js';
 import { popNextTrack, publishQueue, QueueKeys } from '../services/queueRedis.js';
 import { pubClient as pub } from '../websockets/server.js';
-import type { QueuedTrack } from '@vibesyrc/shared';
+import type { QueuedTrack } from '@sangeet/shared';
 
 const PLAYBACK_CHAN = (roomId: string) => `music:state:${roomId}`;
 

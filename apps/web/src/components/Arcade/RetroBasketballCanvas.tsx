@@ -1,7 +1,7 @@
 'use client';
 import { memo, useEffect, useRef, useCallback } from 'react';
 import { useBasketballGame } from '@/hooks/useBasketballGame';
-import type { BasketballState, Ball, Hoop } from '@vibesyrc/shared';
+import type { BasketballState, Ball, Hoop } from '@sangeet/shared';
 
 interface Props {
   roomId: string;

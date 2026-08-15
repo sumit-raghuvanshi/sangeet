@@ -1,5 +1,5 @@
 import { pubClient, subClient } from '../websockets/server.js';
-import { BasketballState } from '@vibesyrc/shared';
+import { BasketballState } from '@sangeet/shared';
 import { stepPhysics, createBall } from '../services/basketballPhysics.js';
 import { v4 as uuidv4 } from 'uuid';
 

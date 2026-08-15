@@ -2,7 +2,7 @@ import { observable } from '@trpc/server/observable';
 import { protectedProcedure, router } from './init.js';
 import { pubClient } from '../websockets/server.js';
 import { z } from 'zod';
-import { BasketballState } from '@vibesyrc/shared';
+import { BasketballState } from '@sangeet/shared';
 
 function fromSocketEvent<T>(eventName: string, filter?: (payload: T) => boolean) {
   return observable<T>((emit) => {

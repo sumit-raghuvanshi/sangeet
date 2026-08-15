@@ -8,13 +8,13 @@ importers:
 
   .:
     dependencies:
-      '@vibesyrc/api':
+      '@sangeet/api':
         specifier: workspace:*
         version: link:apps/api
-      '@vibesyrc/shared':
+      '@sangeet/shared':
         specifier: workspace:*
         version: link:packages/shared
-      '@vibesyrc/web':
+      '@sangeet/web':
         specifier: workspace:*
         version: link:apps/web
     devDependencies:
@@ -57,6 +57,9 @@ importers:
       '@prisma/client':
         specifier: ^5.12.0
         version: 5.22.0(prisma@5.22.0)
+      '@sangeet/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@socket.io/redis-adapter':
         specifier: ^8.2.0
         version: 8.3.0(socket.io-adapter@2.5.8)
@@ -66,9 +69,6 @@ importers:
       '@trpc/server':
         specifier: ^11.0.0-rc.400
         version: 11.18.0(typescript@5.9.3)
-      '@vibesyrc/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
       clsx:
         specifier: ^2.1.0
         version: 2.1.1
@@ -139,6 +139,9 @@ importers:
       '@radix-ui/react-tooltip':
         specifier: ^1.0.7
         version: 1.2.16(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@sangeet/api':
+        specifier: workspace:*
+        version: link:../api
       '@tanstack/react-query':
         specifier: ^5.28.0
         version: 5.101.4(react@18.3.1)

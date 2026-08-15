@@ -1,7 +1,7 @@
 'use client';
 
 import { createTRPCReact, httpBatchLink } from '@trpc/react-query';
-import type { AppRouter } from '@vibesyrc/api';
+import type { AppRouter } from '@sangeet/api';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import superjson from 'superjson';
 import { useState } from 'react';

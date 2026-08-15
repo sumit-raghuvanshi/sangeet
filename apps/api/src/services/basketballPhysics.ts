@@ -1,4 +1,4 @@
-import { BasketballState, Ball, Hoop } from '@vibesyrc/shared';
+import { BasketballState, Ball, Hoop } from '@sangeet/shared';
 
 export function stepPhysics(state: BasketballState): BasketballState {
   const next = JSON.parse(JSON.stringify(state)) as BasketballState;

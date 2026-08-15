@@ -1,5 +1,5 @@
 {
-  "name": "@vibesyrc/web",
+  "name": "@sangeet/web",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -25,7 +25,7 @@
     "@trpc/client": "^11.0.0-rc.400",
     "@trpc/next": "^11.0.0-rc.400",
     "@trpc/react-query": "^11.0.0-rc.400",
-    "@vibesyrc/api": "workspace:*",
+    "@sangeet/api": "workspace:*",
     "clsx": "^2.1.0",
     "date-fns": "^3.6.0",
     "framer-motion": "^11.1.0",

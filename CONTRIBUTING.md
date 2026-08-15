@@ -1,4 +1,4 @@
-# Contributing to VibeSync
+# Contributing to Sangeet
 
 Thank you for your interest in contributing! This document outlines the process for contributing to the project.
 
@@ -21,8 +21,8 @@ This project adheres to a Code of Conduct. By participating, you are expected to
 1. **Fork** the repository
 2. **Clone** your fork locally
    ```bash
-   git clone https://github.com/YOUR_USERNAME/vibesyrc.git
-   cd vibesyrc
+   git clone https://github.com/YOUR_USERNAME/sangeet.git
+   cd sangeet
    ```
 3. **Install dependencies**
    ```bash
@@ -208,8 +208,8 @@ pnpm test:coverage
 
 ## 💬 Questions?
 
-- Open a [Discussion](https://github.com/yourusername/vibesyrc/discussions)
-- Check existing [Issues](https://github.com/yourusername/vibesyrc/issues)
+- Open a [Discussion](https://github.com/yourusername/sangeet/discussions)
+- Check existing [Issues](https://github.com/yourusername/sangeet/issues)
 - Contact maintainers
 
 ---

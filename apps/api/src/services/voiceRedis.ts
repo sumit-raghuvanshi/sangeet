@@ -39,4 +39,4 @@ async function publishLeaderboard() {
   await pubClient.publish(VoiceKeys.channel, JSON.stringify({ daily, weekly, updatedAt: Date.now() }));
 }
 
-import type { VoiceSubmission } from '@vibesyrc/shared';
+import type { VoiceSubmission } from '@sangeet/shared';

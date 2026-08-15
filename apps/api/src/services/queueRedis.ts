@@ -1,6 +1,6 @@
 import { pubClient } from '../websockets/server.js';
 import { v4 as uuidv4 } from 'uuid';
-import type { QueuedTrack } from '@vibesyrc/shared';
+import type { QueuedTrack } from '@sangeet/shared';
 
 export const QueueKeys = {
   queueZSet: (roomId: string) => `queue:zset:${roomId}`,

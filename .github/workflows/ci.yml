@@ -46,7 +46,7 @@ jobs:
         env:
           POSTGRES_USER: test
           POSTGRES_PASSWORD: test
-          POSTGRES_DB: vibesyrc
+          POSTGRES_DB: sangeet
         ports: [5432:5432]
         options: >-
           --health-cmd pg_isready
@@ -62,10 +62,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:generate
         env:
-          DATABASE_URL: postgresql://test:test@localhost:5432/vibesyrc
+          DATABASE_URL: postgresql://test:test@localhost:5432/sangeet
       - run: pnpm db:push
         env:
-          DATABASE_URL: postgresql://test:test@localhost:5432/vibesyrc
+          DATABASE_URL: postgresql://test:test@localhost:5432/sangeet
 
   docker-build-test:
     name: Test Docker Build
@@ -81,7 +81,7 @@ jobs:
           file: apps/api/Dockerfile
           push: false
           load: true
-          tags: vibesyrc/api:test
+          tags: sangeet/api:test
       - name: Build Worker image
         uses: docker/build-push-action@v5
         with:
@@ -89,7 +89,7 @@ jobs:
           file: apps/api/Dockerfile.worker
           push: false
           load: true
-          tags: vibesyrc/worker:test
+          tags: sangeet/worker:test
       - name: Build Web image
         uses: docker/build-push-action@v5
         with:
@@ -97,7 +97,7 @@ jobs:
           file: apps/web/Dockerfile
           push: false
           load: true
-          tags: vibesyrc/web:test
+          tags: sangeet/web:test
 
   notify:
     name: Notify on Failure

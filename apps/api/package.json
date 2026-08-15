@@ -1,5 +1,5 @@
 {
-  "name": "@vibesyrc/api",
+  "name": "@sangeet/api",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -43,7 +43,7 @@
     "uuid": "^9.0.1",
     "clsx": "^2.1.0",
     "@prisma/client": "^5.12.0",
-    "@vibesyrc/shared": "workspace:*"
+    "@sangeet/shared": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^20.12.0",

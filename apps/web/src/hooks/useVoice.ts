@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trpc } from '@/utils/trpc';
 import { useMediaUpload } from './useMediaUpload';
-import type { VoiceSubmission, LeaderboardEntry } from '@vibesyrc/shared';
+import type { VoiceSubmission, LeaderboardEntry } from '@sangeet/shared';
 
 export function useVoiceFeed(roomId: string) {
   const [feed, setFeed] = useState<VoiceSubmission[]>([]);

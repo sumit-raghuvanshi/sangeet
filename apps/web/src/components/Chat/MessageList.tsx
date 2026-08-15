@@ -5,7 +5,7 @@ import { UserPresenceAvatar } from '@/components/Presence/UserPresenceAvatar';
 import { MoodBadge } from '@/components/Presence/MoodBadge';
 import { formatMs } from '@/utils/formatMs';
 import { clsx } from 'clsx';
-import type { Message } from '@vibesyrc/shared';
+import type { Message } from '@sangeet/shared';
 
 interface Props { groupId: string; myUserId: string; }
 

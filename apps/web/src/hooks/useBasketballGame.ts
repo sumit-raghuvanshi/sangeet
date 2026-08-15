@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { trpc } from '@/utils/trpc';
 import { useSocket } from '@/context/SocketContext';
-import type { BasketballState, Ball, Hoop } from '@vibesyrc/shared';
+import type { BasketballState, Ball, Hoop } from '@sangeet/shared';
 
 export function useBasketballGame(roomId: string) {
   const socket = useSocket();

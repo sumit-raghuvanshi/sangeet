@@ -1,7 +1,7 @@
 'use client';
 import { trpc } from '@/utils/trpc';
 import { useState, useEffect } from 'react';
-import type { UserStatus } from '@vibesyrc/shared';
+import type { UserStatus } from '@sangeet/shared';
 
 export interface PresenceUser {
   userId: string;

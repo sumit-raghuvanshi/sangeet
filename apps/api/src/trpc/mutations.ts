@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { protectedProcedure, router } from './init.js';
 import { prisma } from '../lib/prisma.js';
-import { MessageType } from '@vibesyrc/shared/constants';
+import { MessageType } from '@sangeet/shared/constants';
 import { pubClient } from '../websockets/server.js';
 import { env } from '../lib/env.js';
 import { createPresignedPutUrl } from '../services/r2.js';

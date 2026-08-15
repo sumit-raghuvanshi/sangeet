@@ -3,7 +3,7 @@ import { FC, useState, FormEvent } from 'react';
 import { trpc } from '@/utils/trpc';
 import { SendIcon, PaperclipIcon, XIcon } from 'lucide-react';
 import { clsx } from 'clsx';
-import type { Message } from '@vibesyrc/shared';
+import type { Message } from '@sangeet/shared';
 
 interface Props { groupId: string; myUserId: string; }
 

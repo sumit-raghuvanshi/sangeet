@@ -2,7 +2,7 @@
 import { memo } from 'react';
 import { CrownIcon, TrophyIcon, MedalIcon, MusicIcon } from 'lucide-react';
 import { clsx } from 'clsx';
-import type { LeaderboardEntry } from '@vibesyrc/shared';
+import type { LeaderboardEntry } from '@sangeet/shared';
 
 interface Props { entries: LeaderboardEntry[]; period: 'daily' | 'weekly'; }
 

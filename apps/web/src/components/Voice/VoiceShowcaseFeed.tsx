@@ -3,7 +3,7 @@ import { memo, useRef, useState, useEffect } from 'react';
 import { Volume2Icon, HeartIcon } from 'lucide-react';
 import { clsx } from 'clsx';
 import { formatMs } from '@/utils/formatMs';
-import type { VoiceSubmission } from '@vibesyrc/shared';
+import type { VoiceSubmission } from '@sangeet/shared';
 
 interface Props { submissions: VoiceSubmission[]; onVote: (id: string) => void; }
 

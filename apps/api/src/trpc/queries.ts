@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { protectedProcedure, router } from './init.js';
 import { prisma } from '../lib/prisma.js';
-import { MemberRole } from '@vibesyrc/shared';
+import { MemberRole } from '@sangeet/shared';
 
 export const queryRouter = router({
   groupMembers: protectedProcedure

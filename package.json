@@ -1,5 +1,5 @@
 {
-  "name": "vibesyrc",
+  "name": "sangeet",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -16,9 +16,9 @@
     "db:studio": "turbo run db:studio"
   },
   "dependencies": {
-    "@vibesyrc/shared": "workspace:*",
-    "@vibesyrc/api": "workspace:*",
-    "@vibesyrc/web": "workspace:*"
+    "@sangeet/shared": "workspace:*",
+    "@sangeet/api": "workspace:*",
+    "@sangeet/web": "workspace:*"
   },
   "devDependencies": {
     "turbo": "^2.0.0",

@@ -1,4 +1,4 @@
-# VibeSync
+# Sangeet
 
 A real-time, music-centric social platform built with Next.js 14, Fastify, and WebSockets. Synchronize playback, discover music together, play retro arcade games, and showcase your voice.
 
@@ -14,7 +14,7 @@ A real-time, music-centric social platform built with Next.js 14, Fastify, and W
 ## 🏗 Architecture
 
 ```
-vibesyrc/
+sangeet/
 ├── apps/
 │   ├── api/          # Fastify + Socket.io + tRPC backend
 │   └── web/          # Next.js 14 + React + Tailwind frontend
@@ -38,8 +38,8 @@ vibesyrc/
 
 ```bash
 # Clone and install
-git clone https://github.com/yourusername/vibesyrc.git
-cd vibesyrc
+git clone https://github.com/yourusername/sangeet.git
+cd sangeet
 pnpm install
 
 # Setup environment
@@ -117,7 +117,7 @@ CLERK_PUBLISHABLE_KEY=pk_test_...
 CLERK_SECRET_KEY=sk_test_...
 CLERK_WEBHOOK_SECRET=whsec_...
 R2_ENDPOINT=http://localhost:9000
-R2_BUCKET=vibesyrc-media
+R2_BUCKET=sangeet-media
 R2_ACCESS_KEY_ID=minioadmin
 R2_SECRET_ACCESS_KEY=minioadmin
 R2_PUBLIC_BASE_URL=http://localhost:9000

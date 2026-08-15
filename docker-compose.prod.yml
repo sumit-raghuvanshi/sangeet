@@ -10,7 +10,7 @@ services:
     volumes: [ pgdata:/var/lib/postgresql/data ]
     healthcheck: { test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"], interval: 10s, timeout: 5s, retries: 5 }
     restart: unless-stopped
-    networks: [ vibesyrc ]
+    networks: [ sangeet ]
 
   redis:
     image: redis:7-alpine
@@ -18,11 +18,11 @@ services:
     volumes: [ redisdata:/data ]
     healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 10s, timeout: 3s, retries: 5 }
     restart: unless-stopped
-    networks: [ vibesyrc ]
+    networks: [ sangeet ]
 
   api:
     build: { context: ., dockerfile: apps/api/Dockerfile }
-    image: vibesyrc/api:${IMAGE_TAG:-latest}
+    image: sangeet/api:${IMAGE_TAG:-latest}
     env_file: .env.prod
     environment:
       - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
@@ -31,34 +31,34 @@ services:
     ports: [ "3001:3001" ]
     healthcheck: { test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"], interval: 30s, timeout: 5s, start_period: 15s, retries: 3 }
     restart: unless-stopped
-    networks: [ vibesyrc ]
+    networks: [ sangeet ]
 
   worker-basketball:
     build: { context: ., dockerfile: apps/api/Dockerfile.worker }
-    image: vibesyrc/worker:${IMAGE_TAG:-latest}
+    image: sangeet/worker:${IMAGE_TAG:-latest}
     env_file: .env.prod
     environment: { WORKER_NAME: basketballWorker }
     depends_on: [redis, postgres]
     restart: unless-stopped
-    networks: [ vibesyrc ]
+    networks: [ sangeet ]
 
   worker-musicqueue:
     build: { context: ., dockerfile: apps/api/Dockerfile.worker }
-    image: vibesyrc/worker:${IMAGE_TAG:-latest}
+    image: sangeet/worker:${IMAGE_TAG:-latest}
     env_file: .env.prod
     environment: { WORKER_NAME: musicQueueWorker }
     depends_on: [redis, postgres]
     restart: unless-stopped
-    networks: [ vibesyrc ]
+    networks: [ sangeet ]
 
   worker-voiceleaderboard:
     build: { context: ., dockerfile: apps/api/Dockerfile.worker }
-    image: vibesyrc/worker:${IMAGE_TAG:-latest}
+    image: sangeet/worker:${IMAGE_TAG:-latest}
     env_file: .env.prod
     environment: { WORKER_NAME: voiceLeaderboardWorker }
     depends_on: [redis, postgres]
     restart: unless-stopped
-    networks: [ vibesyrc ]
+    networks: [ sangeet ]
 
 volumes: { pgdata: {}, redisdata: {} }
-networks: { vibesyrc: { driver: bridge } }
+networks: { sangeet: { driver: bridge } }
